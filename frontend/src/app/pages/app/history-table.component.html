@@ -1,0 +1,43 @@
+<table>
+  <thead>
+    <tr>
+      <th>Пользователь</th>
+      <th>X</th>
+      <th>Y</th>
+      <th>R</th>
+      <th>Попадание</th>
+      <th>Время</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of points" [class.editing]="editingId === p.id" [class.own]="isOwner(p)">
+      <td>{{ p.username }}</td>
+      
+      <!-- Режим просмотра -->
+      <ng-container *ngIf="editingId !== p.id">
+        <td>{{ p.x }}</td>
+        <td>{{ p.y }}</td>
+        <td>{{ p.r }}</td>
+        <td [class.hit]="p.hit" [class.miss]="!p.hit">{{ p.hit ? 'Да' : 'Нет' }}</td>
+        <td>{{ p.createdAt | date: 'medium' }}</td>
+        <td>
+          <button *ngIf="isOwner(p)" class="edit-btn" (click)="startEdit(p)" title="Редактировать">✏️</button>
+        </td>
+      </ng-container>
+      
+      <!-- Режим редактирования -->
+      <ng-container *ngIf="editingId === p.id">
+        <td><input type="text" [(ngModel)]="editX" class="edit-input" placeholder="X" /></td>
+        <td><input type="text" [(ngModel)]="editY" class="edit-input" placeholder="Y" /></td>
+        <td>{{ p.r }}</td>
+        <td>—</td>
+        <td>—</td>
+        <td>
+          <button class="save-btn" (click)="saveEdit()" title="Сохранить">✓</button>
+          <button class="cancel-btn" (click)="cancelEdit()" title="Отмена">✗</button>
+        </td>
+      </ng-container>
+    </tr>
+  </tbody>
+</table>

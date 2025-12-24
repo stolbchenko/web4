@@ -1,0 +1,62 @@
+<svg class="canvas" [attr.viewBox]="viewBox" (click)="onClick($event)">
+  <g [attr.transform]="transformValue">
+  <!-- Отрисовываем области для каждого выбранного R -->
+  <g class="areas" *ngFor="let area of areas" [attr.transform]="area.transform">
+    <!-- Прямоугольник в 3-й четверти -->
+    <rect [attr.x]="area.rectX" [attr.y]="area.rectY" 
+          [attr.width]="area.rectWidth" [attr.height]="area.rectHeight" 
+          [attr.fill]="area.color" stroke="#dc2626" stroke-width="0.02" />
+    <!-- Четверть круга в 4-й четверти -->
+    <path [attr.d]="area.quarterArcPath" 
+          [attr.fill]="area.color" stroke="#dc2626" stroke-width="0.02" />
+    <!-- Треугольник в 1-й четверти -->
+    <polygon [attr.points]="area.trianglePoints" 
+             [attr.fill]="area.color" stroke="#dc2626" stroke-width="0.02" />
+  </g>
+  <g class="axes">
+    <!-- Оси -->
+    <line x1="-2.5" y1="0" x2="2.5" y2="0" />
+    <line x1="0" y1="-2.5" x2="0" y2="2.5" />
+    <!-- Деления и подписи -->
+    <g class="axis-ticks" *ngFor="let tick of axisTicks">
+      <!-- Деления по оси X -->
+      <line [attr.x1]="tick.value" y1="-0.05" [attr.x2]="tick.value" y2="0.05" />
+      <text [attr.x]="tick.value" y="-0.15" class="axis-label" text-anchor="middle"
+            [attr.transform]="axisLabelTransform">
+        {{ tick.label }}
+      </text>
+      <!-- Деления по оси Y -->
+      <line x1="-0.05" [attr.y1]="tick.value" x2="0.05" [attr.y2]="tick.value" />
+      <text x="0.1" [attr.y]="tick.value" class="axis-label" dominant-baseline="middle"
+            [attr.transform]="axisLabelTransform">
+        {{ tick.label }}
+      </text>
+    </g>
+  </g>
+  <g class="points">
+      <circle *ngFor="let group of groupedPoints"
+              [attr.cx]="group.x"
+              [attr.cy]="group.y"
+            r="0.05"
+              [class.hit]="group.hasHit && !group.hasMiss"
+              [class.miss]="group.hasMiss && !group.hasHit"
+              [class.mixed]="group.hasHit && group.hasMiss"
+              (mouseenter)="onPointHover($event, group)"
+              (mouseleave)="onPointLeave()" />
+    </g>
+  </g>
+</svg>
+
+<div class="tooltip" *ngIf="tooltipVisible" [style.left.px]="tooltipX" [style.top.px]="tooltipY">
+  <div class="tooltip-header">{{ tooltipHeader }}</div>
+  <div class="tooltip-users" *ngIf="tooltipUsernames.length > 0">
+    <div class="tooltip-label">Пользователи:</div>
+    <div *ngFor="let username of tooltipUsernames" class="tooltip-username">{{ username }}</div>
+  </div>
+  <div class="tooltip-results">
+    <div *ngFor="let res of tooltipResults" class="tooltip-row" [class.hit]="res.hit" [class.miss]="!res.hit">
+      <span class="icon">{{ res.hit ? '✓' : '✗' }}</span>
+      <span>R={{ res.r }}</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<form (ngSubmit)="submit()" novalidate class="point-form">
+  <div class="group">
+    <div class="label">X (можно выбрать несколько):</div>
+    <div class="options">
+      <label *ngFor="let v of xrValues">
+        <input type="checkbox" [checked]="isXSelected(v)" (change)="toggleX(v)"> {{ v }}
+      </label>
+    </div>
+  </div>
+
+  <div class="group">
+    <label class="label">Y:
+      <input name="y" [(ngModel)]="y" placeholder="-5..5" />
+    </label>
+    <div class="hint" *ngIf="errorY">{{ errorY }}</div>
+  </div>
+
+  <div class="group">
+    <div class="label">R (можно выбрать несколько):</div>
+    <div class="options">
+      <label *ngFor="let v of xrValues">
+        <input type="checkbox" [checked]="isRSelected(v)" (change)="toggleR(v)"> {{ v }}
+      </label>
+    </div>
+  </div>
+
+  <button type="submit">Отправить</button>
+  <div class="error" *ngIf="error">{{ error }}</div>
+</form>
+

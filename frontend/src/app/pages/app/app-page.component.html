@@ -1,0 +1,25 @@
+<section class="toolbar">
+  <div class="title">Проверка точки</div>
+  <div class="spacer"></div>
+  <button (click)="clearMyPoints()">Очистить мои точки</button>
+  <button (click)="logout()">Выйти</button>
+</section>
+
+<div class="layout">
+  <app-point-form class="panel" 
+                  (submitPoint)="onSubmitPoint($event)" 
+                  (radiusChange)="onRadiusChange($event)"
+                  (radiiChange)="onRadiiChange($event)"></app-point-form>
+  <app-canvas class="panel" 
+              [radius]="radius" 
+              [selectedRadii]="selectedRadii"
+              [points]="displayedPoints" 
+              (pointClick)="onCanvasClick($event)"></app-canvas>
+  <app-history-table class="panel table-panel" 
+                     [points]="points" 
+                     [currentUsername]="currentUsername"
+                     (editPoint)="onEditPoint($event)"></app-history-table>
+</div>
+
+<div class="error" *ngIf="error">{{ error }}</div>
+

@@ -1,0 +1,72 @@
+// Breakpoints (CSS переменные не работают в @media!)
+$bp-tablet: 758px;
+$bp-desktop: 1092px;
+
+.header {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  background: var(--surface);
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  color: #f87171;
+}
+
+.info {
+  color: #22c55e;
+}
+
+.hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Desktop: ширина экрана >= 1092px */
+@media (min-width: $bp-desktop) {
+  form { max-width: 420px; }
+}
+
+/* Tablet: ширина экрана >= 758px и < 1092px */
+@media (min-width: $bp-tablet) and (max-width: #{$bp-desktop - 1px}) {
+  form { max-width: 400px; }
+  .header { justify-content: flex-start; }
+}
+
+/* Mobile: ширина экрана < 758px */
+@media (max-width: #{$bp-tablet - 1px}) {
+  :host { padding: 12px; }
+  form { max-width: 100%; }
+  .actions { flex-direction: column; }
+}
+

@@ -1,0 +1,29 @@
+<header class="header">
+  <div>ФИО: Столбченко И.В.</div>
+  <div>Группа: P3216</div>
+  <div>Вариант: 32160099</div>
+</header>
+
+<form (ngSubmit)="onSubmit()" novalidate>
+  <label>
+    Логин
+    <input [(ngModel)]="username" name="username" required minlength="3" placeholder="Минимум 3 символа" />
+    <small class="hint">Регистр важен: ilya и Ilya — разные пользователи</small>
+  </label>
+  <label>
+    Пароль
+    <input [(ngModel)]="password" name="password" type="password" required minlength="6" placeholder="Минимум 6 символов" />
+    <small class="hint">Только цифры, английские буквы (a-z, A-Z) и символы (!&#64;#$%^&amp;* и др.)</small>
+  </label>
+  <label>
+    Повторите пароль (для регистрации)
+    <input [(ngModel)]="confirmPassword" name="confirmPassword" type="password" minlength="6" />
+  </label>
+  <div class="actions">
+    <button type="submit">Войти</button>
+    <button type="button" (click)="onRegister()">Регистрация</button>
+  </div>
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="info" *ngIf="info">{{ info }}</div>
+</form>
+

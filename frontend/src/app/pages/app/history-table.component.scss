@@ -1,0 +1,72 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  color: #e2e8f0; /* более контрастный текст */
+  border: 1px solid var(--border);
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  font-weight: 600;
+}
+
+th {
+  background: #1f2937; /* тёмный фон шапки для контраста */
+  color: #f8fafc;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+td {
+  background: #0f172a; /* фон ячеек чуть темнее панели */
+  font-weight: 500;
+}
+
+.hit { color: #22c55e; }
+.miss { color: #f87171; }
+
+.edit-input {
+  width: 70px;
+  padding: 4px 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.edit-btn, .save-btn, .cancel-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  font-size: 14px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.edit-btn:hover, .save-btn:hover, .cancel-btn:hover { 
+  opacity: 1; 
+}
+
+.save-btn { color: var(--accent-3); }
+.cancel-btn { color: var(--accent-2); }
+
+tr.own { 
+  background: rgba(47, 128, 237, 0.05); 
+}
+
+tr.own td {
+  background: rgba(47, 128, 237, 0.08);
+}
+
+tr.editing { 
+  background: rgba(47, 128, 237, 0.15); 
+}
+
+tr.editing td {
+  background: rgba(47, 128, 237, 0.18);
+}
+

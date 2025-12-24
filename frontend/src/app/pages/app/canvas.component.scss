@@ -1,0 +1,95 @@
+.canvas {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+// Стили для областей теперь задаются индивидуально в HTML
+.areas {
+  // Группа для областей
+}
+
+.axes line {
+  stroke: #94a3b8;
+  stroke-width: 0.015;
+}
+
+.axis-ticks line {
+  stroke: #94a3b8;
+  stroke-width: 0.01;
+}
+
+.axis-label {
+  fill: #cbd5e1;
+  font-size: 0.12px; // размеры в координатах viewBox
+}
+
+.points circle {
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-width: 0.01;
+  cursor: pointer;
+}
+.points circle.hit {
+  fill: #10b981; // зелёный - все попали
+}
+.points circle.miss {
+  fill: #ef4444; // красный - все промахнулись
+}
+.points circle.mixed {
+  fill: #eab308; // жёлтый - частичное попадание
+}
+
+.tooltip {
+  position: fixed;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e2e8f0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 1000;
+  min-width: 120px;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tooltip-header {
+  font-weight: 700;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.tooltip-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tooltip-row.hit {
+  background: rgba(16, 185, 129, 0.2);
+  .icon { color: #10b981; }
+}
+
+.tooltip-row.miss {
+  background: rgba(239, 68, 68, 0.2);
+  .icon { color: #ef4444; }
+}
+
+.tooltip-row .icon {
+  font-weight: bold;
+  font-size: 14px;
+}
+
