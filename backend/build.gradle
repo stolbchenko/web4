@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    compileOnly 'jakarta.platform:jakarta.jakartaee-api:10.0.0'
+
+    implementation 'org.postgresql:postgresql:42.7.4'
+    implementation 'org.mindrot:jbcrypt:0.4'
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// --- Frontend bundling into WAR ---
+def frontendDir = "${project.rootDir}/src/main/frontend"
+def frontendDist = "${frontendDir}/dist/frontend"
+
+tasks.register('npmInstallFrontend', Exec) {
+    workingDir frontendDir
+    commandLine 'npm', 'install'
+    // Allow incremental: skip if node_modules exists
+    onlyIf { !file("${frontendDir}/node_modules").exists() }
+}
+
+tasks.register('npmBuildFrontend', Exec) {
+    workingDir frontendDir
+    commandLine 'npm', 'run', 'build', '--', '--base-href', '/lab4/'
+    dependsOn 'npmInstallFrontend'
+}
+
+tasks.register('copyFrontend', Copy) {
+    dependsOn 'npmBuildFrontend'
+    from(frontendDist)
+    into("${projectDir}/src/main/webapp")
+}
+
+processResources.dependsOn 'copyFrontend'
+war.dependsOn 'copyFrontend'
+
+war {
+     archiveFileName = 'lab4.war'
+}
